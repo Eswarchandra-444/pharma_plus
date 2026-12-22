@@ -1,0 +1,64 @@
+2026-12-22 06:12:14,475 [INFO] medistock: No AWS tables configured; running in LOCAL_DEMO mode (persistent JSON).
+2026-12-22 06:12:14,956 [INFO] medistock: Initialized Local Demo Mode store at /home/antigravity/instance/demo_data.json
+2026-12-22 06:12:14,960 [INFO] medistock: [SNS SIMULATED] LOW_STOCK_ALERT | CRITICAL | [MediStock CRITICAL] Low stock: Insulin Glargine 100 IU/mL | Insulin Glargine 100 IU/mL (INS-GLR-100) is down to 18 Prefilled Syringes, below the reorder level of 50 Prefilled Syringes.
+2026-12-22 06:12:14,964 [INFO] medistock: [SNS SIMULATED] LOW_STOCK_ALERT | CRITICAL | [MediStock CRITICAL] Low stock: Epinephrine 1mg/mL | Epinephrine 1mg/mL (EPI-1MG-AMP) is down to 14 Ampoules, below the reorder level of 40 Ampoules.
+2026-12-22 06:12:14,968 [INFO] medistock: [SNS SIMULATED] EXPIRING_SOON_ALERT | WARNING | [MediStock WARNING] Expiring soon: Epinephrine 1mg/mL | Batch EPI26-009K of Epinephrine 1mg/mL (14 Ampoules) expires in 19 day(s) on 2027-01-10. Prioritize FEFO dispensing.
+2026-12-22 06:12:14,972 [INFO] medistock: [SNS SIMULATED] LOW_STOCK_ALERT | WARNING | [MediStock WARNING] Low stock: Normal Saline 0.9% (500mL) | Normal Saline 0.9% (500mL) (NS-09-500ML) is down to 82 Bags (500mL), below the reorder level of 120 Bags (500mL).
+2026-12-22 06:12:14,976 [INFO] medistock: [SNS SIMULATED] OUT_OF_STOCK_ALERT | CRITICAL | [MediStock CRITICAL] Out of stock: Ceftriaxone 1g IV | Ceftriaxone 1g IV (CEF-1G-VIAL) has 0 Vials remaining (reorder level: 60). Immediate replenishment required.
+2026-12-22 06:12:14,981 [INFO] medistock: [SNS SIMULATED] EXPIRING_SOON_ALERT | WARNING | [MediStock WARNING] Expiring soon: Salbutamol Inhaler 100mcg | Batch SAL26-305R of Salbutamol Inhaler 100mcg (74 Inhalers) expires in 11 day(s) on 2027-01-02. Prioritize FEFO dispensing.
+2026-12-22 06:12:14,985 [INFO] medistock: [SNS SIMULATED] LOW_STOCK_ALERT | WARNING | [MediStock WARNING] Low stock: Morphine Sulfate 10mg/mL | Morphine Sulfate 10mg/mL (MOR-10MG-AM) is down to 28 Ampoules, below the reorder level of 30 Ampoules.
+2026-12-22 06:12:14,990 [INFO] medistock: [SNS SIMULATED] LOW_STOCK_ALERT | WARNING | [MediStock WARNING] Low stock: Tetanus Toxoid Vaccine 0.5mL | Tetanus Toxoid Vaccine 0.5mL (TET-VAC-05) is down to 22 Vials, below the reorder level of 35 Vials.
+2026-12-22 06:12:14,995 [INFO] medistock: [SNS SIMULATED] EXPIRED_ALERT | CRITICAL | [MediStock CRITICAL] Expired batch: Tetanus Toxoid Vaccine 0.5mL | Batch TTV25-882Z of Tetanus Toxoid Vaccine 0.5mL expired 6 day(s) ago (2026-12-16). Quarantine and write off immediately.
+2026-12-22 06:12:15,000 [INFO] medistock: [SNS SIMULATED] EXPIRING_SOON_ALERT | WARNING | [MediStock WARNING] Expiring soon: Atropine Sulfate 0.6mg/mL | Batch ATR26-149E of Atropine Sulfate 0.6mg/mL (115 Ampoules) expires in 24 day(s) on 2027-01-15. Prioritize FEFO dispensing.
+2026-12-22 06:12:15,031 [INFO] medistock: Starting MediStock in LOCAL_DEMO mode on http://127.0.0.1:5000
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-22 06:12:15,038 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-12-22 06:12:15,038 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-22 06:12:37,439 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "GET /api/health HTTP/1.1" 200 -
+2026-12-22 06:12:37,461 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "GET / HTTP/1.1" 200 -
+2026-12-22 06:12:37,467 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "GET /login HTTP/1.1" 200 -
+2026-12-22 06:12:37,475 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-12-22 06:12:37,478 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "GET /static/js/script.js HTTP/1.1" 200 -
+2026-12-22 06:12:37,481 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "GET /static/images/medistock-logo.svg HTTP/1.1" 200 -
+2026-12-22 06:12:37,483 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "GET /static/images/pharmacy-hero.jpg HTTP/1.1" 200 -
+2026-12-22 06:12:37,498 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "[31m[1mGET /api/medicines HTTP/1.1[0m" 401 -
+2026-12-22 06:12:37,500 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "[31m[1mPOST /api/medicines HTTP/1.1[0m" 401 -
+2026-12-22 06:12:37,814 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "POST /api/auth/login HTTP/1.1" 200 -
+2026-12-22 06:12:37,818 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "[31m[1mPOST /api/medicines HTTP/1.1[0m" 403 -
+2026-12-22 06:12:37,822 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:37] "[31m[1mGET /api/users HTTP/1.1[0m" 403 -
+2026-12-22 06:12:38,208 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "POST /api/auth/login HTTP/1.1" 200 -
+2026-12-22 06:12:38,241 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET / HTTP/1.1" 200 -
+2026-12-22 06:12:38,252 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /inventory HTTP/1.1" 200 -
+2026-12-22 06:12:38,262 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /alerts HTTP/1.1" 200 -
+2026-12-22 06:12:38,271 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /movements HTTP/1.1" 200 -
+2026-12-22 06:12:38,279 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /suppliers HTTP/1.1" 200 -
+2026-12-22 06:12:38,286 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /reports HTTP/1.1" 200 -
+2026-12-22 06:12:38,297 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /settings HTTP/1.1" 200 -
+2026-12-22 06:12:38,304 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/dashboard HTTP/1.1" 200 -
+2026-12-22 06:12:38,311 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/system/status HTTP/1.1" 200 -
+2026-12-22 06:12:38,325 [INFO] medistock: [SNS SIMULATED] LOW_STOCK_ALERT | CRITICAL | [MediStock CRITICAL] Low stock: Azithromycin 250mg Test | Azithromycin 250mg Test (AZT-250-TST) is down to 12 Tablets, below the reorder level of 30 Tablets.
+2026-12-22 06:12:38,331 [INFO] medistock: [SNS SIMULATED] EXPIRING_SOON_ALERT | WARNING | [MediStock WARNING] Expiring soon: Azithromycin 250mg Test | Batch TST-2026-01 of Azithromycin 250mg Test (12 Tablets) expires in 15 day(s) on 2027-01-06. Prioritize FEFO dispensing.
+2026-12-22 06:12:38,334 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "[35m[1mPOST /api/medicines HTTP/1.1[0m" 201 -
+2026-12-22 06:12:38,339 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/medicines/MED-EC7428 HTTP/1.1" 200 -
+2026-12-22 06:12:38,347 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "PUT /api/medicines/MED-EC7428 HTTP/1.1" 200 -
+2026-12-22 06:12:38,351 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "[31m[1mPOST /api/medicines/MED-EC7428/adjust HTTP/1.1[0m" 400 -
+2026-12-22 06:12:38,374 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "POST /api/medicines/MED-EC7428/adjust HTTP/1.1" 200 -
+2026-12-22 06:12:38,382 [INFO] medistock: [SNS SIMULATED] REORDER_SUBMITTED | INFO | [MediStock HIGH] Reorder Submitted: Azithromycin 250mg Test | Purchase order PO-2026-578-90D created for 50 Tablets of Azithromycin 250mg Test (AZT-250-TST) from supplier.
+2026-12-22 06:12:38,385 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "[35m[1mPOST /api/reorders HTTP/1.1[0m" 201 -
+2026-12-22 06:12:38,392 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "PATCH /api/reorders/PO-2026-578-90D/status HTTP/1.1" 200 -
+2026-12-22 06:12:38,410 [INFO] medistock: [SNS SIMULATED] REORDER_RECEIVED | INFO | [MediStock] Stock Received: Azithromycin 250mg Test (PO-2026-578-90D) | Received 50 Tablets of Azithromycin 250mg Test. Stock updated from 112 to 162.
+2026-12-22 06:12:38,414 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "POST /api/reorders/PO-2026-578-90D/receive HTTP/1.1" 200 -
+2026-12-22 06:12:38,425 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "DELETE /api/medicines/MED-EC7428 HTTP/1.1" 200 -
+2026-12-22 06:12:38,429 [INFO] medistock: [SNS SIMULATED] TEST_NOTIFICATION | INFO | [MediStock TEST] SNS Alert Channel Verification | Automated test suite SNS check
+2026-12-22 06:12:38,432 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "POST /api/notifications/test HTTP/1.1" 200 -
+2026-12-22 06:12:38,437 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/notifications HTTP/1.1" 200 -
+2026-12-22 06:12:38,443 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "[35m[1mPOST /api/suppliers HTTP/1.1[0m" 201 -
+2026-12-22 06:12:38,450 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "DELETE /api/suppliers/SUP-8198 HTTP/1.1" 200 -
+2026-12-22 06:12:38,455 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/reports/summary HTTP/1.1" 200 -
+2026-12-22 06:12:38,461 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/reports/export/inventory HTTP/1.1" 200 -
+2026-12-22 06:12:38,465 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/reports/export/reorder HTTP/1.1" 200 -
+2026-12-22 06:12:38,469 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/reports/export/movements HTTP/1.1" 200 -
+2026-12-22 06:12:38,473 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "GET /api/users HTTP/1.1" 200 -
+2026-12-22 06:12:38,779 [INFO] werkzeug: 127.0.0.1 - - [22/Dec/2026 06:12:38] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -

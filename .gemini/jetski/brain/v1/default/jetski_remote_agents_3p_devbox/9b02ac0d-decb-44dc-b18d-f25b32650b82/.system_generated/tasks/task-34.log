@@ -1,0 +1,70 @@
+Requirement already satisfied: pip in ./.venv/lib/python3.12/site-packages (25.0.1)
+Collecting pip
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 7.8 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.0.1
+    Uninstalling pip-25.0.1:
+      Successfully uninstalled pip-25.0.1
+Successfully installed pip-26.3.1
+Collecting Flask<4.0.0,>=3.0.0 (from -r requirements.txt (line 1))
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting boto3<2.0.0,>=1.34.0 (from -r requirements.txt (line 2))
+  Downloading boto3-1.45.6-py3-none-any.whl.metadata (7.6 kB)
+Collecting botocore<2.0.0,>=1.34.0 (from -r requirements.txt (line 3))
+  Downloading botocore-1.45.6-py3-none-any.whl.metadata (5.6 kB)
+Collecting Werkzeug<4.0.0,>=3.0.0 (from -r requirements.txt (line 4))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting gunicorn<24.0.0,>=22.0.0 (from -r requirements.txt (line 5))
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting python-dotenv<2.0.0,>=1.0.0 (from -r requirements.txt (line 6))
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting blinker>=1.9.0 (from Flask<4.0.0,>=3.0.0->-r requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click>=8.1.3 (from Flask<4.0.0,>=3.0.0->-r requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<4.0.0,>=3.0.0->-r requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from Flask<4.0.0,>=3.0.0->-r requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from Flask<4.0.0,>=3.0.0->-r requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting jmespath<2.0.0,>=0.7.1 (from boto3<2.0.0,>=1.34.0->-r requirements.txt (line 2))
+  Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting s3transfer<0.20.0,>=0.19.0 (from boto3<2.0.0,>=1.34.0->-r requirements.txt (line 2))
+  Downloading s3transfer-0.19.5-py3-none-any.whl.metadata (1.8 kB)
+Collecting python-dateutil<5,>=2.1 (from botocore<2.0.0,>=1.34.0->-r requirements.txt (line 3))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting urllib3!=2.2.0,<3,>=1.25.4 (from botocore<2.0.0,>=1.34.0->-r requirements.txt (line 3))
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting packaging (from gunicorn<24.0.0,>=22.0.0->-r requirements.txt (line 5))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting tzdata (from python-dateutil<5,>=2.1->botocore<2.0.0,>=1.34.0->-r requirements.txt (line 3))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+Downloading boto3-1.45.6-py3-none-any.whl (140 kB)
+Downloading botocore-1.45.6-py3-none-any.whl (17.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.7/17.7 MB 45.6 MB/s  0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading s3transfer-0.19.5-py3-none-any.whl (97 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: urllib3, tzdata, python-dotenv, packaging, markupsafe, jmespath, itsdangerous, click, blinker, Werkzeug, python-dateutil, jinja2, gunicorn, Flask, botocore, s3transfer, boto3
+
+Successfully installed Flask-3.1.3 Werkzeug-3.1.9 blinker-1.9.0 boto3-1.45.6 botocore-1.45.6 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 jmespath-1.1.0 markupsafe-3.0.4 packaging-26.4 python-dateutil-4.0.0 python-dotenv-1.2.4 s3transfer-0.19.5 tzdata-2026.6 urllib3-2.8.1
+<string>:1: DeprecationWarning: The '__version__' attribute is deprecated and will be removed in Flask 3.2. Use feature detection or 'importlib.metadata.version("flask")' instead.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: module 'werkzeug' has no attribute '__version__'

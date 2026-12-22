@@ -1,0 +1,5 @@
+{
+  "url": "http://localhost:5000",
+  "title": "MediStock — Medical Inventory & AWS Stock Monitoring",
+  "description": "Running Flask application in Local Demo Mode with persistent JSON store and simulated SNS alerts"
+}
