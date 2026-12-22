@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Operations Dashboard{% endblock %}
+{% block page_subtitle %}Live medicine stock visibility, expiry tracking, and automated SNS alert status{% endblock %}
+
+{% block content %}
+<div class="page-toolbar">
+  <div class="toolbar-group">
+    <span class="text-muted" id="dashboardUpdatedLabel" style="font-size:0.82rem;">Loading latest stock telemetry…</span>
+  </div>
+  <div class="toolbar-group">
+    {% if current_user and current_user.role in ('admin', 'pharmacist') %}
+    <button type="button" class="btn btn-secondary" id="dashRunMonitorBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      Run Stock Check
+    </button>
+    <a href="{{ url_for('inventory_page') }}?action=add" class="btn btn-primary" id="dashAddMedBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Medicine
+    </a>
+    {% else %}
+    <a href="{{ url_for('inventory_page') }}" class="btn btn-primary">Browse Inventory</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Critical Alert Strip (populated dynamically) -->
+<div id="dashAlertBanner"></div>
+
+<!-- KPI Summary Cards -->
+<section class="kpi-grid" aria-label="Inventory metrics">
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Total Active SKUs</span>
+      <span class="kpi-icon teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10.5 20.5 10 21a2 2 0 0 1-2.828 0L3 16.828a2 2 0 0 1 0-2.828l9-9a2 2 0 0 1 2.828 0L19 9.172a2 2 0 0 1 0 2.828l-2 2"/><path d="m8.5 8.5 7 7"/></svg>
+      </span>
+    </div>
+    <div class="kpi-value" id="kpiTotalSkus">—</div>
+    <div class="kpi-foot" id="kpiTotalUnits">— units on hand</div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Inventory Valuation</span>
+      <span class="kpi-icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+    </div>
+    <div class="kpi-value" id="kpiTotalValue">—</div>
+    <div class="kpi-foot" id="kpiPendingReorders">— open reorder requests</div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Low / Out of Stock</span>
+      <span class="kpi-icon amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
+    </div>
+    <div class="kpi-value" id="kpiLowStock">—</div>
+    <div class="kpi-foot" id="kpiOutOfStock">— completely depleted</div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Expiry &amp; Alerts</span>
+      <span class="kpi-icon red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </span>
+    </div>
+    <div class="kpi-value" id="kpiActiveAlerts">—</div>
+    <div class="kpi-foot" id="kpiExpiryDetail">— expiring soon · — expired</div>
+  </article>
+</section>
+
+<!-- Charts Row -->
+<section class="grid-2-1">
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>7-Day Stock Movement Activity</h2>
+        <div class="card-sub">Units restocked vs. dispensed across hospital wards</div>
+      </div>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#0b6e6e;"></span>Restocked</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#e07a24;"></span>Dispensed</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-container" id="movementChartContainer">
+        <div class="loading-row"><span class="spinner"></span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Stock Health Breakdown</h2>
+        <div class="card-sub">SKUs by threshold status</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="healthDonutContainer">
+        <div class="loading-row"><span class="spinner"></span></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- Priority Medicines + Automated Alerts -->
+<section class="grid-2-1">
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Priority Medicines Requiring Attention</h2>
+        <div class="card-sub">Depleted, low-stock, expiring soon, or expired batches</div>
+      </div>
+      <a href="{{ url_for('inventory_page') }}?status=ATTENTION" class="btn btn-ghost btn-sm">View all →</a>
+    </div>
+    <div class="card-body-flush table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Stock Level</th>
+            <th>Expiry</th>
+            <th>Status</th>
+            <th class="text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody id="attentionTableBody">
+          <tr><td colspan="5" class="loading-row"><span class="spinner"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Active Alerts Queue</h2>
+        <div class="card-sub">Automated monitor &amp; SNS triggers</div>
+      </div>
+      <a href="{{ url_for('alerts_page') }}" class="btn btn-ghost btn-sm">Manage →</a>
+    </div>
+    <div class="feed-list" id="dashAlertsFeed">
+      <div class="loading-row"><span class="spinner"></span></div>
+    </div>
+  </article>
+</section>
+
+<!-- Category Breakdown & Recent Movements -->
+<section class="grid-2">
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Inventory Value by Category</h2>
+        <div class="card-sub">Top therapeutic classes by stock valuation</div>
+      </div>
+      <a href="{{ url_for('reports_page') }}" class="btn btn-ghost btn-sm">Reports →</a>
+    </div>
+    <div class="card-body" id="categoryBarsContainer">
+      <div class="loading-row"><span class="spinner"></span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Recent Stock Movements</h2>
+        <div class="card-sub">Latest audited receipts, dispenses, and adjustments</div>
+      </div>
+      <a href="{{ url_for('movements_page') }}" class="btn btn-ghost btn-sm">Full log →</a>
+    </div>
+    <div class="feed-list" id="recentMovementsFeed">
+      <div class="loading-row"><span class="spinner"></span></div>
+    </div>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In · MediStock Hospital Inventory &amp; AWS Stock Monitoring</title>
+  <meta name="description" content="Sign in to MediStock to manage hospital medicine inventory, track expiry dates, automate reorder alerts, and monitor stock with Flask and AWS.">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/medistock-logo.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Visual Hero -->
+    <section class="auth-hero">
+      <img class="hero-bg" src="{{ url_for('static', filename='images/pharmacy-hero.jpg') }}" alt="Modern hospital pharmacy shelving">
+
+      <div class="auth-brand">
+        <img src="{{ url_for('static', filename='images/medistock-logo.svg') }}" alt="MediStock logo">
+        <div>
+          <strong>MediStock</strong>
+          <div style="font-size:0.74rem;color:#9fc0c7;">Cloud Medical Inventory</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-copy">
+        <h1>Real-time visibility for hospital pharmacy stock.</h1>
+        <p>Centralize medicine tracking, batch expiry monitoring, role-based access, and automated low-stock SNS notifications on a resilient Flask &amp; AWS cloud architecture.</p>
+
+        {% if portal_stats %}
+        <div class="portal-metrics" aria-label="Live inventory summary">
+          <div class="portal-metric">
+            <strong>{{ portal_stats.total_skus }}</strong>
+            <span>Active SKUs</span>
+          </div>
+          <div class="portal-metric">
+            <strong>{{ "{:,}".format(portal_stats.total_units) }}</strong>
+            <span>Units on Hand</span>
+          </div>
+          <div class="portal-metric">
+            <strong>{{ portal_stats.low_stock }}</strong>
+            <span>Low / Out Stock</span>
+          </div>
+          <div class="portal-metric">
+            <strong>{{ portal_stats.expiring_soon }}</strong>
+            <span>Expiry Alerts</span>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="auth-aws-strip">
+        <span>Flask + Boto3</span>
+        <span>·</span>
+        <span>Amazon DynamoDB</span>
+        <span>·</span>
+        <span>Amazon SNS Alerts</span>
+        <span>·</span>
+        <span>IAM Instance Profile</span>
+        <span>·</span>
+        <span>EC2 Deployable</span>
+      </div>
+    </section>
+
+    <!-- Right Sign-In Panel -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span class="badge {% if runtime_mode == 'AWS' %}badge-success{% else %}badge-warning{% endif %}">
+            {% if runtime_mode == 'AWS' %}AWS Live · {{ aws_region }}{% else %}Local Demo Mode{% endif %}
+          </span>
+        </div>
+
+        <h2>Sign in to MediStock</h2>
+        <p class="auth-sub">Authorized hospital staff access only. Sessions are role-verified.</p>
+
+        {% if error_message %}
+        <div class="auth-error" style="display:block;margin-bottom:14px;">{{ error_message }}</div>
+        {% endif %}
+
+        <div class="auth-error" id="loginError" role="alert"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-field">
+            <label for="usernameInput">Username</label>
+            <input type="text" class="input" id="usernameInput" name="username" autocomplete="username" placeholder="e.g. admin" required>
+          </div>
+          <div class="form-field">
+            <label for="passwordInput">Password</label>
+            <input type="password" class="input" id="passwordInput" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;padding:10px 14px;margin-top:4px;">
+            Sign in to Workspace
+          </button>
+        </form>
+
+        <div class="demo-roles">
+          <div class="demo-roles-title">Quick Demo Access</div>
+          <div class="demo-role-grid">
+            <button type="button" class="demo-role-btn" data-user="admin" data-pass="admin123" id="demoAdminBtn">
+              <strong>Admin</strong>
+              <span>Full access</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-user="pharmacist" data-pass="pharma123" id="demoPharmaBtn">
+              <strong>Pharmacist</strong>
+              <span>Stock &amp; POs</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-user="nurse" data-pass="nurse123" id="demoNurseBtn">
+              <strong>Nurse / Staff</strong>
+              <span>View &amp; dispense</span>
+            </button>
+          </div>
+          <p class="hint" style="margin-top:10px;text-align:center;color:var(--text-muted);font-size:0.73rem;">
+            Credentials are stored as salted Werkzeug password hashes.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const errBox = document.getElementById('loginError');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const params = new URLSearchParams(window.location.search);
+      const nextUrl = params.get('next');
+      const safeNext = (nextUrl && nextUrl.startsWith('/') && !nextUrl.startsWith('//')) ? nextUrl : '/';
+
+      function showErr(msg) {
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+      }
+
+      async function doLogin(username, password) {
+        errBox.style.display = 'none';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in…';
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showErr(data.error || `Sign-in failed (HTTP ${res.status}).`);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Sign in to Workspace';
+            return;
+          }
+          window.location.href = safeNext;
+        } catch (e) {
+          showErr('Network error. Please confirm the MediStock server is running.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign in to Workspace';
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const u = document.getElementById('usernameInput').value.trim();
+        const p = document.getElementById('passwordInput').value;
+        if (!u || !p) {
+          showErr('Please enter both username and password.');
+          return;
+        }
+        doLogin(u, p);
+      });
+
+      document.querySelectorAll('.demo-role-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.getElementById('usernameInput').value = btn.dataset.user;
+          document.getElementById('passwordInput').value = btn.dataset.pass;
+          doLogin(btn.dataset.user, btn.dataset.pass);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

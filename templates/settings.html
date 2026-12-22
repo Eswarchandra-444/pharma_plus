@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}AWS &amp; Access Settings{% endblock %}
+{% block page_heading %}AWS Architecture &amp; Access Control{% endblock %}
+{% block page_subtitle %}Runtime mode, DynamoDB tables, Amazon SNS channel health, IAM posture, and user accounts{% endblock %}
+
+{% block content %}
+<section class="grid-2">
+  <!-- Runtime & AWS Service Health -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>AWS Cloud Integration Status</h2>
+        <div class="card-sub">Non-secret environment config &amp; IAM credential chain</div>
+      </div>
+      <span class="badge {% if runtime_mode == 'AWS' %}badge-success{% else %}badge-warning{% endif %}" id="sysModeBadge">
+        {% if runtime_mode == 'AWS' %}AWS Live{% else %}Local Demo Mode{% endif %}
+      </span>
+    </div>
+    <div class="card-body">
+      <div class="kv-list" id="systemKvList">
+        <div class="loading-row"><span class="spinner"></span> Checking system health…</div>
+      </div>
+      {% if current_user and current_user.role in ('admin', 'pharmacist') %}
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="sysTestSnsBtn">Verify SNS Channel</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="sysRefreshBtn">Refresh Health Check</button>
+      </div>
+      {% endif %}
+    </div>
+  </article>
+
+  <!-- DynamoDB Tables Schema Mapping -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>DynamoDB Table Mapping</h2>
+        <div class="card-sub">Logical collections mapped to persistent store / DynamoDB tables</div>
+      </div>
+    </div>
+    <div class="card-body-flush table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Collection</th>
+            <th>Table Name</th>
+            <th>Key Schema</th>
+            <th class="text-right">Records / State</th>
+          </tr>
+        </thead>
+        <tbody id="sysTablesBody">
+          <tr><td colspan="4" class="loading-row"><span class="spinner"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<!-- Security Posture Notice -->
+<section class="notice-banner info">
+  <div class="notice-banner-left">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span><strong>Least-Privilege IAM Security:</strong> MediStock never stores hardcoded AWS access keys or secret keys. On Amazon EC2, Boto3 automatically authenticates using the attached IAM Instance Profile for DynamoDB and SNS operations only.</span>
+  </div>
+</section>
+
+<!-- User Management (Admin only) -->
+{% if current_user and current_user.role == 'admin' %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>User Access Management</h2>
+      <div class="card-sub">Manage authorized staff accounts and role-based permissions</div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="addUserBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Create User
+    </button>
+  </div>
+  <div class="card-body-flush table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Department</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody">
+        <tr><td colspan="5" class="loading-row"><span class="spinner"></span> Loading users…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% else %}
+<section class="card">
+  <div class="card-body">
+    <p class="text-muted" style="font-size:0.86rem;">User management is restricted to <strong>Admin</strong> accounts. You are currently signed in as <strong>{{ current_user.full_name }}</strong> ({{ current_user.role }}).</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

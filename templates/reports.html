@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Reports &amp; Expiry Analytics{% endblock %}
+{% block page_heading %}Reports &amp; Expiry Analytics{% endblock %}
+{% block page_subtitle %}Expiry horizon risk, replenishment budgeting, and downloadable inventory reports{% endblock %}
+
+{% block content %}
+<div class="page-toolbar">
+  <div class="toolbar-group">
+    <span class="text-muted" style="font-size:0.82rem;">Download structured audit &amp; procurement CSV sheets</span>
+  </div>
+  <div class="toolbar-group">
+    <a href="/api/reports/export/inventory" class="btn btn-secondary">Inventory CSV</a>
+    <a href="/api/reports/export/reorder" class="btn btn-secondary">Reorder Sheet CSV</a>
+    <a href="/api/reports/export/movements" class="btn btn-secondary">Audit Log CSV</a>
+  </div>
+</div>
+
+<!-- Financial & Risk Summary -->
+<section class="kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-top"><span class="kpi-label">Total Stock Value</span><span class="kpi-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>
+    <div class="kpi-value" id="repTotalVal">—</div>
+    <div class="kpi-foot">Current on-hand valuation</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-top"><span class="kpi-label">Est. Replenishment Cost</span><span class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span></div>
+    <div class="kpi-value" id="repReplenishCost">—</div>
+    <div class="kpi-foot">To restore low-stock SKUs</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-top"><span class="kpi-label">Expiring ≤ 30 Days</span><span class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div>
+    <div class="kpi-value" id="repExpiring30Val">—</div>
+    <div class="kpi-foot">Prioritize FEFO dispensing</div>
+  </article>
+  <article class="kpi-card">
+    <div class="kpi-top"><span class="kpi-label">Expired Write-Off Value</span><span class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></span></div>
+    <div class="kpi-value" id="repExpiredVal">—</div>
+    <div class="kpi-foot">Quarantined expired stock</div>
+  </article>
+</section>
+
+<!-- Expiry Buckets & Top Dispensed -->
+<section class="grid-2">
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Expiry Risk Horizon</h2>
+        <div class="card-sub">Batches grouped by days remaining until expiration</div>
+      </div>
+    </div>
+    <div class="card-body" id="expiryBucketsContainer">
+      <div class="loading-row"><span class="spinner"></span></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2>Most Dispensed Medicines</h2>
+        <div class="card-sub">Cumulative units issued across hospital wards</div>
+      </div>
+    </div>
+    <div class="card-body-flush table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Events</th>
+            <th class="text-right">Units Dispensed</th>
+          </tr>
+        </thead>
+        <tbody id="topDispensedBody">
+          <tr><td colspan="3" class="loading-row"><span class="spinner"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<!-- Low Stock Replenishment Sheet -->
+<section class="card" style="margin-bottom:20px;">
+  <div class="card-header">
+    <div>
+      <h2>Suggested Replenishment Sheet</h2>
+      <div class="card-sub">Calculated order quantities to restore optimal par levels</div>
+    </div>
+    <a href="/api/reports/export/reorder" class="btn btn-soft btn-sm">Download CSV</a>
+  </div>
+  <div class="card-body-flush table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Supplier</th>
+          <th>Current / Reorder</th>
+          <th>Suggested Order</th>
+          <th>Status</th>
+          <th class="text-right">Est. Cost</th>
+        </tr>
+      </thead>
+      <tbody id="replenishmentTableBody">
+        <tr><td colspan="6" class="loading-row"><span class="spinner"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Upcoming Expiries Table -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Batches Expiring Within 90 Days (or Expired)</h2>
+      <div class="card-sub">First-Expired, First-Out (FEFO) review schedule</div>
+    </div>
+  </div>
+  <div class="card-body-flush table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Medicine &amp; Batch</th>
+          <th>Location</th>
+          <th>Qty</th>
+          <th>Expiry Date</th>
+          <th>Status</th>
+          <th class="text-right">Value at Risk</th>
+        </tr>
+      </thead>
+      <tbody id="expiryWatchTableBody">
+        <tr><td colspan="6" class="loading-row"><span class="spinner"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

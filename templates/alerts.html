@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Alerts &amp; SNS Notifications{% endblock %}
+{% block page_heading %}Alerts &amp; Automated Monitoring{% endblock %}
+{% block page_subtitle %}Low-stock, expiry warnings, and Amazon SNS notification dispatch history{% endblock %}
+
+{% block content %}
+<div class="page-toolbar">
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="alertsTab" id="tabAlertsBtn">Active Alerts Queue</button>
+    <button type="button" class="tab-btn" data-tab="snsTab" id="tabSnsBtn">SNS Notification Log</button>
+  </div>
+
+  <div class="toolbar-group">
+    {% if current_user and current_user.role in ('admin', 'pharmacist') %}
+    <button type="button" class="btn btn-secondary" id="testSnsBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Send Test SNS Alert
+    </button>
+    <button type="button" class="btn btn-primary" id="alertsRunMonitorBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      Run Automated Scan
+    </button>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Alerts Queue Tab -->
+<section id="alertsTab" class="card">
+  <div class="filter-bar">
+    <select class="select select-inline" id="alertStatusFilter" aria-label="Filter alerts by status">
+      <option value="OPEN">Open (Active &amp; Ack)</option>
+      <option value="ACTIVE">Active only</option>
+      <option value="ACKNOWLEDGED">Acknowledged</option>
+      <option value="RESOLVED">Resolved</option>
+      <option value="">All alerts</option>
+    </select>
+    <select class="select select-inline" id="alertSeverityFilter" aria-label="Filter alerts by severity">
+      <option value="">All severities</option>
+      <option value="CRITICAL">Critical</option>
+      <option value="WARNING">Warning</option>
+      <option value="INFO">Info</option>
+    </select>
+    <span class="badge badge-neutral" id="alertsCountBadge" style="margin-left:auto;">Loading…</span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Severity / Type</th>
+          <th>Medicine &amp; Details</th>
+          <th>Snapshot</th>
+          <th>Status</th>
+          <th>Triggered</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="alertsTableBody">
+        <tr><td colspan="6" class="loading-row"><span class="spinner"></span> Loading alerts…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SNS Notification Log Tab -->
+<section id="snsTab" class="card" style="display:none;">
+  <div class="card-header">
+    <div>
+      <h2>Amazon SNS Dispatch History</h2>
+      <div class="card-sub">
+        {% if runtime_mode == 'AWS' %}Live messages published to your configured SNS topic{% else %}Local Demo Mode simulates SNS dispatches and records the exact message payload here{% endif %}
+      </div>
+    </div>
+    <span class="badge {% if runtime_mode == 'AWS' %}badge-success{% else %}badge-warning{% endif %}">
+      {% if runtime_mode == 'AWS' %}SNS Live{% else %}SNS Simulated{% endif %}
+    </span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Event Type</th>
+          <th>Subject &amp; Message</th>
+          <th>Message ID</th>
+          <th>Delivery Status</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="snsTableBody">
+        <tr><td colspan="5" class="loading-row"><span class="spinner"></span> Loading notifications…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

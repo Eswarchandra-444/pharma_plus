@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Medicine Inventory{% endblock %}
+{% block page_heading %}Medicine Inventory{% endblock %}
+{% block page_subtitle %}Search, filter, update, restock, and dispense hospital medicine batches{% endblock %}
+
+{% block content %}
+<div class="page-toolbar">
+  <div class="toolbar-group">
+    <span class="badge badge-neutral" id="inventoryCountBadge">Loading…</span>
+  </div>
+  <div class="toolbar-group">
+    <a href="/api/reports/export/inventory" class="btn btn-secondary" id="exportInventoryBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export CSV
+    </a>
+    {% if current_user and current_user.role in ('admin', 'pharmacist') %}
+    <button type="button" class="btn btn-primary" id="openAddMedBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Medicine
+    </button>
+    {% endif %}
+  </div>
+</div>
+
+<section class="card">
+  <div class="filter-bar">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" class="input" id="invSearchInput" placeholder="Search name, SKU, batch, location, supplier…">
+    </div>
+
+    <select class="select select-inline" id="invCategoryFilter" aria-label="Filter by category">
+      <option value="">All categories</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}">{{ cat }}</option>
+      {% endfor %}
+    </select>
+
+    <select class="select select-inline" id="invStatusFilter" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="ATTENTION">Needs attention</option>
+      <option value="LOW_ANY">Low / Critical / Out</option>
+      <option value="OUT_OF_STOCK">Out of stock</option>
+      <option value="CRITICAL">Critical stock</option>
+      <option value="LOW_STOCK">Low stock</option>
+      <option value="IN_STOCK">In stock</option>
+      <option value="EXPIRING_SOON">Expiring ≤{{ expiry_warning_days }}d</option>
+      <option value="EXPIRED">Expired</option>
+    </select>
+
+    <select class="select select-inline" id="invStorageFilter" aria-label="Filter by storage condition">
+      <option value="">All storage</option>
+      {% for st in storage_conditions %}
+      <option value="{{ st }}">{{ st }}</option>
+      {% endfor %}
+    </select>
+
+    <select class="select select-inline" id="invSortSelect" aria-label="Sort inventory">
+      <option value="name:asc">Sort: Name (A–Z)</option>
+      <option value="quantity:asc">Sort: Stock (Low→High)</option>
+      <option value="quantity:desc">Sort: Stock (High→Low)</option>
+      <option value="expiry_date:asc">Sort: Expiry (Soonest)</option>
+      <option value="stock_value:desc">Sort: Value (High→Low)</option>
+    </select>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Medicine &amp; Batch</th>
+          <th>Category / Storage</th>
+          <th>Stock Level</th>
+          <th>Unit Price</th>
+          <th>Expiry Date</th>
+          <th>Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryTableBody">
+        <tr><td colspan="7" class="loading-row"><span class="spinner"></span> Loading inventory…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
