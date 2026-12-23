@@ -346,3 +346,28 @@ Functional checks verified locally:
 - CSV exports (`inventory`, `reorder`, `movements`).
 
 > **Note:** Real AWS DynamoDB and Amazon SNS API calls require attaching the IAM role and provisioning the tables/topic in your AWS account. They have **not** been executed against a live AWS account inside this local sandbox environment.
+
+---
+
+## 14. Screenshots
+
+### 1. Role-Based Login Portal
+![Role-Based Login Portal](screens_for_git/Screenshot%202026-12-23%20101013.png)
+
+### 2. Operations Dashboard (KPIs & Charts)
+![Operations Dashboard](screens_for_git/Screenshot%202026-12-23%20140544.png)
+
+### 3. Priority Attention Queue & Active Alerts (Live on EC2)
+![Priority Attention Queue and Active Alerts](screens_for_git/Screenshot%202026-12-23%20140608.png)
+
+### 4. Medicine Inventory CRUD
+![Medicine Inventory](screens_for_git/Screenshot%202026-12-23%20140749.png)
+
+### 5. Alerts & Automated Monitoring
+![Alerts and Automated Monitoring](screens_for_git/Screenshot%202026-12-23%20140824.png)
+
+### 6. AWS EC2 Instance Summary
+![AWS EC2 Instance Summary](screens_for_git/Screenshot%202026-12-23%20141630.png)
+
+### 7. EC2 Instance Connect
+![EC2 Instance Connect](screens_for_git/Screenshot%202026-12-23%20141810.png)
